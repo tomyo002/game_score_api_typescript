@@ -3,7 +3,8 @@ import { app } from "../../src/app";
 import { Message } from "../../src/message/message";
 import { mongoClient } from '../../src/services/mongodb';
 import { test, expect, describe, afterAll } from "@jest/globals";
-import { messageCollection } from '../../src/message/message.repository';
+import { messageRepository } from "../../src/message/message.repository";
+
 
 describe("Test /api/message", () => {
     afterAll(async () => {
@@ -15,9 +16,8 @@ describe("Test /api/message", () => {
             { message: "hello" },
             { message: "world" },
         ];
-        
-        await messageCollection.deleteMany({});
-        await messageCollection.insertMany(documents);
+        await messageRepository.clear();
+        await messageRepository.insert(...documents);
 
         const response = await supertest(app).get("/api/message");
 

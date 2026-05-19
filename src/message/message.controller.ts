@@ -1,9 +1,10 @@
 import { Request, Response } from "express";
-import { messageCollection } from "./message.repository";
+import { messageRepository } from "./message.repository";
+
 
 class MessageController {
     public async messages(req: Request, res: Response): Promise<void> {
-        res.json(await messageCollection.find({}).toArray());
+        res.json(await messageRepository.findAll());
     }
 }
 
