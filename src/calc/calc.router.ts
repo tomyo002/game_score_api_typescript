@@ -1,6 +1,7 @@
 import { calcController } from "./calc.controller";
 import express from 'express';
 import * as z from "zod";
+import { validateParam } from "../utils/validator";
 
 export const calcRouter = express.Router();
 
@@ -13,11 +14,4 @@ const shemaParam = z.object({
 
 calcRouter.get('/version', calcController.version)
 
-calcRouter.get('/add/:value1/:value2',(req, res, next) => {
-    const validation = shemaParam.safeParse(req.params)
-    if (validation.success) {
-        next();
-    }else {
-        res.status(400).send();
-    }
-}, calcController.add)
+calcRouter.get('/add/:value1/:value2', validateParam(shemaParam), calcController.add)
