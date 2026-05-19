@@ -11,7 +11,9 @@ class CalcController {
 
     }
 
-
+    public add(req: Request, res: Response): void {
+        res.json()
+    }
 }
 
 
