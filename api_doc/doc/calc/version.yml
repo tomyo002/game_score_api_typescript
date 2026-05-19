@@ -1,0 +1,11 @@
+get:
+  tags:
+    - version
+  description: version de l'API
+  responses:
+    200:
+      description: retourne la version de l'API
+      content:
+        application/json:
+          schema:
+            $ref: ./schemas/version.yml#/Version

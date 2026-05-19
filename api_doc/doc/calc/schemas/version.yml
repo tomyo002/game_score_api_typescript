@@ -1,0 +1,16 @@
+Version:
+  type: object
+  properties:
+    version:
+      type: string
+  required:
+    - version
+
+Add:
+  type: object
+  properties:
+    result:
+      type: integer
+  required:
+    - result
+  

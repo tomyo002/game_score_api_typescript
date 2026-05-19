@@ -1,0 +1,32 @@
+openapi: 3.1.0
+info:
+  title: API Game-score
+  description: .
+  version: 0.0.1
+
+servers:
+  - url: http://localhost:7777
+    description: Serveur de développement
+
+tags:
+  - name: calc
+    description: première API avec Express
+
+paths:
+  /api/calc/version:
+    $ref: ./calc/version.yml
+  /api/calc/add/{value1}/{value2}:
+    parameters:
+      - in: path
+        name: value1
+        schema:
+          type: integer
+        required: true
+        description: Première valeur pour additionner
+      - in: path
+        name: value2
+        schema:
+          type: integer
+        required: true
+        description: Deuxième valeur pour additionner
+    $ref: ./calc/add.yml

@@ -1,0 +1,11 @@
+get:
+  tags:
+    - calc
+  description: Addition de deux valeur
+  responses:
+    200:
+      description: Retourne de l'Addition
+      content:
+        application/json:
+          schema:
+            $ref: ./schemas/version.yml#/Add
