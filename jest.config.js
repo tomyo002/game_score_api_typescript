@@ -1,3 +1,4 @@
+process.loadEnvFile('.env.test');
 const { createDefaultPreset } = require("ts-jest");
 
 const tsJestTransformCfg = createDefaultPreset().transform;
