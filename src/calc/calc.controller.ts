@@ -12,7 +12,7 @@ class CalcController {
     }
 
     public add(req: Request, res: Response): void {
-        res.json()
+        res.json( { result: Number(req.params.value1)  + Number(req.params.value2)} )
     }
 }
 
