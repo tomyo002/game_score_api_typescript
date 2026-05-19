@@ -6,7 +6,7 @@ class CalcController {
     public version(req: Request, res: Response): void {
 
 
-        res.json()
+        res.json({version: "1.0.0"})
 
 
     }
