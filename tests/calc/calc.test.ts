@@ -22,6 +22,11 @@ describe('Test /api/calc', () => {
                 {value1: 10, value2: 10, result: 20}])('GET /api/calc/add/x/y', async({value1, value2, result}) => {
                     const response = await supertest(app).get(`/api/calc/add/${value1}/${value2}`);
                     expect(response.body).toStrictEqual({ result: result });
-                })
+                });
+
+    test('GET /api/calc/add/lolly/pop', async () => {
+        const response = await supertest(app).get('/api/calc/add/lolly/pop');
+        expect(response.statusCode).toBe(400);
+    });
 });
 
