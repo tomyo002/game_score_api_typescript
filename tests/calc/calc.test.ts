@@ -8,4 +8,8 @@ describe('Test /api/calc', () => {
         expect(response.body).toStrictEqual({ version: "1.0.0" });
         expect(response.statusCode).toBe(200);
     });
+    test('GET /api/calc/add/5/3', async () => {
+        const response = await supertest(app).get('/api/calc/add/5/3');
+        expect(response.statusCode).toBe(200);
+    })
 });
