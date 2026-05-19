@@ -1,11 +1,6 @@
-import express, { Request, Response, NextFunction } from 'express';
+import express from 'express';
+import { calcRouter } from './calc/calc.router';
         
 export const app = express();
 
-app.get("/api/calc/version", (req: Request, res: Response) => {
-
-
-    res.json({});
-
-
-})
+app.use('/api/calc/', calcRouter)
