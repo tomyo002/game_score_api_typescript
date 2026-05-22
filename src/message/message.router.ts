@@ -11,4 +11,4 @@ const schemaQuery = z.object({
 
 messageRouter.get('/', validateQuery(schemaQuery), messageController.messages.bind(messageController));
 
-messageRouter.post('/', messageController.createMessage);
+messageRouter.post('/', express.json(), messageController.createMessage);
