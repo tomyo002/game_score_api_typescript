@@ -31,7 +31,7 @@ export function validateBody<T>(schema: z.Schema<T>): RequestHandler {
     if (validation.success) {
         next();
     }else {
-        throw Error('Unexpected type');
+        throw Error('Données invalides.');
     }
 }
 

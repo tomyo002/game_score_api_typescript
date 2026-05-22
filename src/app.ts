@@ -10,5 +10,5 @@ app.use('/api/message/', messageRouter);
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 app.use((error: Error, req: Request, res: Response, next: NextFunction)=>{
-    res.status(400).send();
+    res.sendStatus(400).json({status: 400, message: error.message});
 })
