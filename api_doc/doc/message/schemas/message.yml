@@ -36,3 +36,14 @@ Create:
   required:
     - _id
     - message
+
+MessageError:
+  type: object
+  properties:
+    message:
+      type: string
+    status:
+      type: string
+  required:
+    - message
+    - status

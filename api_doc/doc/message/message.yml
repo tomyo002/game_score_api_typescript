@@ -34,3 +34,9 @@ post:
         application/json:
           schema:
             $ref: ./schemas/message.yml#/Create
+    400:
+      description: retourne une erreur et son status
+      content:
+        application/json:
+          schema:
+            $ref: ./schemas/message.yml#/MessageError
