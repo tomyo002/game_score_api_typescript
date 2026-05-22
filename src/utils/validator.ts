@@ -3,11 +3,11 @@ import { z } from 'zod';
 
 export function validateParam<T>(schema: z.Schema<T>): RequestHandler {
     return (req, res, next) => {
-    const validation = schema.safeParse(req.params)
+    const validation = schema.safeParse(req.params);
     if (validation.success) {
         next();
     }else {
-        throw Error('Unexpected type')
+        throw Error('Unexpected type');
     }
 }
 
@@ -15,11 +15,23 @@ export function validateParam<T>(schema: z.Schema<T>): RequestHandler {
 
 export function validateQuery<T>(schema: z.Schema<T>): RequestHandler {
     return (req, res, next) => {
-    const validation = schema.safeParse(req.query)
+    const validation = schema.safeParse(req.query);
     if (validation.success) {
         next();
     }else {
-        throw Error('Unexpected type')
+        throw Error('Unexpected type');
+    }
+}
+
+}
+
+export function validateBody<T>(schema: z.Schema<T>): RequestHandler {
+    return (req, res, next) => {
+    const validation = schema.safeParse(req.body);
+    if (validation.success) {
+        next();
+    }else {
+        throw Error('Unexpected type');
     }
 }
 
