@@ -16,6 +16,10 @@ class MessageController {
     public async messages(req: Request, res: Response): Promise<void> {
         res.json(await messageRepository.findAll(this.createFilter(req)));
     }
+
+    public async createMessage(req: Request, res: Response): Promise<void> {
+        res.status(201).json(await messageRepository.insert(req.body));
+    }
 }
 
 export const messageController = new MessageController();

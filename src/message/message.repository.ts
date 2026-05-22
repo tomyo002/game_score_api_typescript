@@ -15,8 +15,9 @@ class MessageRepository {
         await messageCollection.deleteMany({});
     }
 
-    public async insert(...messages: Message[]): Promise<void> {
+    public async insert(...messages: Message[]): Promise<Message[]> {
         await messageCollection.insertMany(messages);
+        return messages;
     }
 }
 
