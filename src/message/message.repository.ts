@@ -1,13 +1,14 @@
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 import { Collection } from "mongodb";
+import { Filter } from "mongodb";
 import { mongodb } from "../services/mongodb";
 import { Message } from "./message";
         
-export const messageCollection = mongodb.collection<Message>('message');
+const messageCollection = mongodb.collection<Message>('message');
 
 class MessageRepository {
-    public async findAll(): Promise<Message[]> {
-        return await messageCollection.find({}).toArray();
+    public async findAll(filter?: Filter<Message>): Promise<Message[]> {
+        return await messageCollection.find({...filter}).toArray();
     }
 
     public async clear(): Promise<void> {

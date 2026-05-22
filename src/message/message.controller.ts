@@ -1,20 +1,20 @@
 import { Request, Response } from "express";
-import { messageCollection } from "./message.repository";
 import { Filter } from "mongodb";
 import { Message } from "./message";
+import { messageRepository } from "./message.repository";
 
 
 class MessageController {
-    public async messages(req: Request, res: Response): Promise<void> {
-        let filter: Filter<Message> = {}
-        if(req.query.text)
-        {
-            filter = {
-                message: {$regex: req.query.text, $options: 'i'}
-            };
+    public createFilter(req: Request): Filter<Message> {
+        if(!req.query.text) {
+            return {}
         }
+        return {message: {$regex: req.query.text, $options: 'i'} }
+    }
 
-        res.json(await messageCollection.find(filter).toArray());
+
+    public async messages(req: Request, res: Response): Promise<void> {
+        res.json(await messageRepository.findAll(this.createFilter(req)));
     }
 }
 

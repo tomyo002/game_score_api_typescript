@@ -9,4 +9,4 @@ const schemaQuery = z.object({
     text: z.string().optional()
 })
 
-messageRouter.get('/', validateQuery(schemaQuery), messageController.messages)
+messageRouter.get('/', validateQuery(schemaQuery), messageController.messages.bind(messageController))
