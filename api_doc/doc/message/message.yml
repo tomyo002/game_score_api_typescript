@@ -1,4 +1,11 @@
 get:
+  parameters:
+    - in: query
+      name: text
+      schema:
+        type: string
+      required: false
+      description: Filtrage du message si nécessaire
   tags:
     - message
   description: Retourne liste des messages
@@ -9,3 +16,21 @@ get:
         application/json:
           schema:
             $ref: ./schemas/message.yml#/Message
+post:
+  requestBody:
+    required: true
+    description: Document à ajouter
+    content:
+      application/json:
+        schema:
+          $ref: ./schemas/message.yml#/RequestBody
+  tags:
+    - message
+  description: Créer un message
+  responses:
+    201:
+      description: Retourne le nouveau message
+      content:
+        application/json:
+          schema:
+            $ref: ./schemas/message.yml#/Create

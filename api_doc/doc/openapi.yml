@@ -34,10 +34,3 @@ paths:
     $ref: ./calc/add.yml
   /api/message:
     $ref: ./message/message.yml
-    parameters:
-      - in: query
-        name: text
-        schema:
-          type: string
-        required: false
-        description: Filtrage du message si nécessaire
