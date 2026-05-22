@@ -38,5 +38,16 @@ describe("Test /api/message", () => {
         expect(response.statusCode).toBe(200);
         expect(response.body.length).toEqual(1);
         expect(response.body[0]._id).toEqual(documents[1]._id?.toString());
-    })
+    });
+
+    test("POST /api/message", async () => {
+        await messageRepository.clear();
+
+        let response = await supertest(app).post("/api/message").send({ message: "loremByTeam" });
+        expect(response.statusCode).toBe(201);
+
+        response = await supertest(app).get("/api/message");
+        expect(response.statusCode).toBe(200);
+        expect(response.body.length).toEqual(1);
+    });
 });
