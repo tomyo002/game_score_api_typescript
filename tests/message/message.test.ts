@@ -49,5 +49,11 @@ describe("Test /api/message", () => {
         response = await supertest(app).get("/api/message");
         expect(response.statusCode).toBe(200);
         expect(response.body.length).toEqual(1);
+         expect(response.body[0].message).toEqual("loremByTeam");
     });
+    test ("error post message", async()=>{
+        await messageRepository.clear();
+        const response = await supertest(app).post("/api/message").send({pop: 25});
+        expect (response.statusCode).toBe(400);
+    })
 });
