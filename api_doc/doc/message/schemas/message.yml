@@ -1,0 +1,19 @@
+
+Message:
+  type: array
+  "items": {
+        "minItems": 0,
+        "type": "object",
+        "required": [
+          "_id",
+          "message"
+        ],
+        "properties": {
+          "_id": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+        }
+      }

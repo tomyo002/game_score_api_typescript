@@ -11,6 +11,8 @@ servers:
 tags:
   - name: calc
     description: première API avec Express
+  - name: message
+    description: API de la base game-score
 
 paths:
   /api/calc/version:
@@ -30,3 +32,5 @@ paths:
         required: true
         description: Deuxième valeur pour additionner
     $ref: ./calc/add.yml
+  /api/message:
+    $ref: ./message/message.yml
