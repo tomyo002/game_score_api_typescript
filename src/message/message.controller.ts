@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { Filter } from "mongodb";
+import { Filter, ObjectId } from "mongodb";
 import { Message } from "./message";
 import { messageRepository } from "./message.repository";
 
@@ -19,6 +19,10 @@ class MessageController {
 
     public async createMessage(req: Request, res: Response): Promise<void> {
         res.status(201).json(await messageRepository.insert(req.body));
+    }
+
+    public async message(req: Request, res: Response): Promise<void> {
+        res.json(await messageRepository.findOne(new ObjectId(req.params.id as string)));
     }
 }
 

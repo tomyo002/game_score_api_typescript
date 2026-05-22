@@ -16,3 +16,5 @@ const schemaBody = z.object({
 messageRouter.get('/', validateQuery(schemaQuery), messageController.messages.bind(messageController));
 
 messageRouter.post('/', express.json(), validateBody(schemaBody), messageController.createMessage);
+
+messageRouter.get('/:id', messageController.message);

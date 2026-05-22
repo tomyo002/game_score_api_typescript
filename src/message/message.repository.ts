@@ -1,5 +1,5 @@
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-import { Collection } from "mongodb";
+import { Collection, ObjectId, WithId } from "mongodb";
 import { Filter } from "mongodb";
 import { mongodb } from "../services/mongodb";
 import { Message } from "./message";
@@ -19,6 +19,11 @@ class MessageRepository {
         await messageCollection.insertMany(messages);
         return messages;
     }
+
+    public async findOne(id: ObjectId): Promise<WithId<Message> | null> {
+        return await messageCollection.findOne({_id: id});
+    }
+
 }
 
 export const messageRepository = new MessageRepository();
