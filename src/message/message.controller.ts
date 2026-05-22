@@ -9,7 +9,7 @@ class MessageController {
         if(!req.query.text) {
             return {}
         }
-        return {message: {$regex: req.query.text, $options: 'i'} }
+        return {message: {$regex: req.query.text as string, $options: 'i'} }
     }
 
 
