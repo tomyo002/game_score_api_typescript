@@ -4,6 +4,7 @@ import { Message } from "../../src/message/message";
 import { mongoClient } from '../../src/services/mongodb';
 import { test, expect, describe, afterAll } from "@jest/globals";
 import { messageRepository } from "../../src/message/message.repository";
+import { response } from "express";
 
 
 describe("Test /api/message", () => {
@@ -55,5 +56,16 @@ describe("Test /api/message", () => {
         await messageRepository.clear();
         const response = await supertest(app).post("/api/message").send({pop: 25});
         expect (response.statusCode).toBe(400);
+    });
+
+    test("GET /api/message/{id}", async() => {
+        await messageRepository.clear();
+        const message: Message[] = await messageRepository.insert({ message: "loremByTeam" });
+
+        const response = await supertest(app).get(`/api/message/${message[0]._id}`);
+        expect(response.statusCode).toBe(200);
+        expect(response.body.length).toEqual(1);
+        expect(response.body[0]._id).toEqual(message[0]._id);
+        expect(response.body[0].message).toEqual(message[0].message);
     });
 });
