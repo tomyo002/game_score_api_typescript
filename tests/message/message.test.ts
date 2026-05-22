@@ -25,4 +25,18 @@ describe("Test /api/message", () => {
         expect(response.body.length).toEqual(2);
         expect(response.body[0]._id).toEqual(documents[0]._id?.toString());
         expect(response.body[1]._id).toEqual(documents[1]._id?.toString());    })
+
+    test("GET /api/message?text=lorem", async () => {
+        const documents: Message[] = [
+            { message: "hello" },
+            { message: "loremByTeam" },
+        ];
+        await messageRepository.clear();
+        await messageRepository.insert(...documents);
+
+        const response = await supertest(app).get("/api/message?text=lorem");
+        expect(response.statusCode).toBe(200);
+        expect(response.body.length).toEqual(1);
+        expect(response.body[0]._id).toEqual(documents[1]._id?.toString());
+    })
 });

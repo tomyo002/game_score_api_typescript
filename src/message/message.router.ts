@@ -1,6 +1,12 @@
 import express from 'express';
 import { messageController } from './message.controller';
+import z from 'zod';
+import { validateQuery } from '../utils/validator';
 
 export const messageRouter = express.Router();
 
-messageRouter.get('/', messageController.messages)
+const schemaQuery = z.object({
+    text: z.string().optional()
+})
+
+messageRouter.get('/', validateQuery(schemaQuery), messageController.messages)

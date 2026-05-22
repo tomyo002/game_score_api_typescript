@@ -12,3 +12,15 @@ export function validateParam<T>(schema: z.Schema<T>): RequestHandler {
 }
 
 }
+
+export function validateQuery<T>(schema: z.Schema<T>): RequestHandler {
+    return (req, res, next) => {
+    const validation = schema.safeParse(req.query)
+    if (validation.success) {
+        next();
+    }else {
+        throw Error('Unexpected type')
+    }
+}
+
+}

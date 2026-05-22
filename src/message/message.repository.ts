@@ -3,7 +3,7 @@ import { Collection } from "mongodb";
 import { mongodb } from "../services/mongodb";
 import { Message } from "./message";
         
-const messageCollection = mongodb.collection<Message>('message');
+export const messageCollection = mongodb.collection<Message>('message');
 
 class MessageRepository {
     public async findAll(): Promise<Message[]> {
