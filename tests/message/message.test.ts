@@ -94,4 +94,20 @@ describe("Test /api/message", () => {
         const response = await supertest(app).delete(`/api/message/000000000000000000000000`);
         expect(response.statusCode).toBe(404);
     });
+
+    test(" create entity", async()=>{
+        await messageRepository.clear();
+        const message = await messageRepository.createEntity({message:"lolly"});
+        const response = await supertest(app).get(`/api/message/${message._id}`);
+        expect(response.statusCode).toBe(404);
+
+
+        expect(true).toEqual(Object.keys(message).includes("message"));
+        expect(true).toEqual(Object.keys(message).includes("_id"));
+
+        const message2 = await messageRepository.createEntity({message:"pop"}, true);
+        const response2 = await supertest(app).get(`/api/message/${message2._id}`);
+        expect(response2.statusCode).toBe(200);
+
+    })
 });

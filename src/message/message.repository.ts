@@ -29,6 +29,12 @@ class MessageRepository {
         return resultDelete.deletedCount === 1;
     }
 
+    public createEntity(partialData?: Partial<Message>, persist?: boolean): Message {
+        return {
+            message: ""
+        }
+    }
+
 }
 
 export const messageRepository = new MessageRepository();
