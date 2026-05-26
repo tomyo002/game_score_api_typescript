@@ -66,4 +66,12 @@ describe("Test /api/message", () => {
         expect(response.body._id).toEqual(message[0]._id?.toString());
         expect(response.body.message).toEqual(message[0].message);
     });
+
+    test("error get message by id", async() => {
+        await messageRepository.clear();
+        const message: Message[] = await messageRepository.insert({ message: "oooh" },{ message: "loremByTeam" },{ message: "trash" });
+
+        const response = await supertest(app).get(`/api/message/lollypop`);
+        expect(response.statusCode).toBe(404);
+    });
 });
