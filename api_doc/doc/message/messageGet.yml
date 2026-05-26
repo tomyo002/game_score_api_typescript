@@ -1,0 +1,11 @@
+get:
+  tags:
+    - message
+  description: Retourne le message
+  responses:
+    200:
+      description: Retourne le message
+      content:
+        application/json:
+          schema:
+            $ref: ./schemas/message.yml#/Create

@@ -34,3 +34,12 @@ paths:
     $ref: ./calc/add.yml
   /api/message:
     $ref: ./message/message.yml
+  /api/message/{id}:
+    parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+        description: L'id d'un message
+    $ref: ./message/messageGet.yml
