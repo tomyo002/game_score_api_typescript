@@ -22,7 +22,16 @@ class MessageController {
     }
 
     public async message(req: Request, res: Response): Promise<void> {
-        res.json(await messageRepository.findOne(new ObjectId(req.params.id as string)));
+        const message = await messageRepository.findOne(new ObjectId(req.params.id as string));
+        if (message) {
+            res.json(message);
+        } else {
+            res.sendStatus(404).json({
+                message: "Message non trouvé.",
+                status: "error",
+            });
+        }
+    
     }
 }
 
