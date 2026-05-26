@@ -3,6 +3,7 @@ import { Collection, ObjectId, WithId } from "mongodb";
 import { Filter } from "mongodb";
 import { mongodb } from "../services/mongodb";
 import { Message } from "./message";
+import { faker } from '@faker-js/faker';
         
 const messageCollection = mongodb.collection<Message>('message');
 
@@ -30,9 +31,18 @@ class MessageRepository {
     }
 
     public createEntity(partialData?: Partial<Message>, persist?: boolean): Message {
-        return {
-            message: ""
+        const message = {... partialData};
+        if (!message.message) {
+            message.message = faker.lorem.word()
         }
+
+        message._id = new ObjectId();
+        
+        if (persist) {
+            this.insert(message as Message);
+        }
+
+        return message as Message;
     }
 
 }
