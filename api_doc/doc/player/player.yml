@@ -1,0 +1,11 @@
+get:
+  tags:
+    - player
+  description: liste des players
+  responses:
+    200:
+      description: retourne la liste des players
+      content:
+        application/json:
+          schema:
+            $ref: ./schemas/player.yml#/Players

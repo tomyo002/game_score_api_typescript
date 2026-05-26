@@ -1,0 +1,30 @@
+Players:
+  type: array
+  "items": {
+        "minItems": 0,
+        "type": "object",
+        "required": [
+          "_id",
+          "firstName",
+          "lastname",
+          "tour",
+          "country",
+        ],
+        "properties": {
+          "_id": {
+            "type": "string"
+          },
+          "firstname": {
+            "type": "string"
+          },
+          "lastname": {
+            "type": "string"
+          },
+          "tour": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+        }
+      }

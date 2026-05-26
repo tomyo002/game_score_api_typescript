@@ -13,6 +13,8 @@ tags:
     description: première API avec Express
   - name: message
     description: API de la base game-score
+  - name: player
+    description: Route de la collection player
 
 paths:
   /api/calc/version:
@@ -43,3 +45,5 @@ paths:
         required: true
         description: L'id d'un message
     $ref: ./message/messageGet.yml
+  /api/player:
+    $ref: ./player/player.yml
