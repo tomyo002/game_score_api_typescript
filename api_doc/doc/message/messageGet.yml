@@ -15,3 +15,11 @@ get:
         application/json:
           schema:
             $ref: ./schemas/message.yml#/MessageError
+
+delete:
+  tags:
+    - message
+  description: Supprime un message
+  responses:
+    204:
+      description: Supprime un message
