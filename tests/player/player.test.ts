@@ -47,7 +47,7 @@ describe("Test /api/player", () => {
         await playerRepository.createEntity({firstName:"pop"}, true);
         const response2 = await supertest(app).get(`/api/player`);
         expect(response2.statusCode).toBe(200);
-        expect(response.body.length).toEqual(1);
+        expect(response2.body.length).toEqual(1);
 
     });
 
