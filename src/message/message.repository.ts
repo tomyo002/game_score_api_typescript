@@ -45,6 +45,9 @@ class MessageRepository {
         return message as Message;
     }
 
+    public async populate(count: number) : Promise<void> {
+    }
+
 }
 
 export const messageRepository = new MessageRepository();

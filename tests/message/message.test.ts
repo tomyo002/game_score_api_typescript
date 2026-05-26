@@ -109,5 +109,13 @@ describe("Test /api/message", () => {
         const response2 = await supertest(app).get(`/api/message/${message2._id}`);
         expect(response2.statusCode).toBe(200);
 
+    });
+
+    test("populate", async()=>{
+        await messageRepository.clear();
+        await messageRepository.populate(9);
+        const response = await supertest(app).get("/api/message");
+        expect(response.body.length).toEqual(9);
+
     })
 });
