@@ -3,6 +3,7 @@ import { app } from "../../src/app";
 import { Player } from "../../src/player/player";
 import { mongoClient } from '../../src/services/mongodb';
 import { test, expect, describe, afterAll } from "@jest/globals";
+import { playerRepository } from "../../src/player/player.repository";
 
 
 describe("Test /api/player", () => {
