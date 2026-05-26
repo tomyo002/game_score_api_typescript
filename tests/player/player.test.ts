@@ -32,24 +32,29 @@ describe("Test /api/player", () => {
 
     test(" create entity", async()=>{
         await playerRepository.clear();
-        const message = await playerRepository.createEntity({message:"lolly"});
-        const response = await supertest(app).get(`/api/message/${message._id}`);
-        expect(response.statusCode).toBe(404);
+        const player = await playerRepository.createEntity({firstName:"lolly"});
+        const response = await supertest(app).get(`/api/player`);
+        expect(response.statusCode).toBe(200);
+        expect(response.body.length).toEqual(0);
 
 
-        expect(true).toEqual(Object.keys(message).includes("message"));
-        expect(true).toEqual(Object.keys(message).includes("_id"));
+        expect(true).toEqual(Object.keys(player).includes("firstName"));
+        expect(true).toEqual(Object.keys(player).includes("lastName"));
+        expect(true).toEqual(Object.keys(player).includes("tour"));
+        expect(true).toEqual(Object.keys(player).includes("country"));
+        expect(true).toEqual(Object.keys(player).includes("_id"));
 
-        const message2 = await playerRepository.createEntity({message:"pop"}, true);
-        const response2 = await supertest(app).get(`/api/message/${message2._id}`);
+        await playerRepository.createEntity({firstName:"pop"}, true);
+        const response2 = await supertest(app).get(`/api/player`);
         expect(response2.statusCode).toBe(200);
+        expect(response.body.length).toEqual(1);
 
     });
 
     test("populate", async()=>{
         await playerRepository.clear();
         await playerRepository.populate(9);
-        const response = await supertest(app).get("/api/message");
+        const response = await supertest(app).get("/api/player");
         expect(response.body.length).toEqual(9);
 
     });
