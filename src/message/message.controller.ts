@@ -31,7 +31,12 @@ class MessageController {
                 status: "error",
             });
         }
-    
+    }
+
+    public async delete(req: Request, res: Response): Promise<void> {
+        await messageRepository.deleteOne(new ObjectId(req.params.id as string));
+
+        res.sendStatus(204);
     }
 }
 

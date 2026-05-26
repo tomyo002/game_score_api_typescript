@@ -1,7 +1,7 @@
 import express from 'express';
 import { messageController } from './message.controller';
 import z from 'zod';
-import { validateBody, validateQuery } from '../utils/validator';
+import { schemaId, validateBody, validateParam, validateQuery } from '../utils/validator';
 
 export const messageRouter = express.Router();
 
@@ -17,4 +17,6 @@ messageRouter.get('/', validateQuery(schemaQuery), messageController.messages.bi
 
 messageRouter.post('/', express.json(), validateBody(schemaBody), messageController.createMessage);
 
-messageRouter.get('/:id', messageController.message);
+messageRouter.get('/:id', validateParam(schemaId), messageController.message);
+
+messageRouter.delete('/:id', validateParam(schemaId), messageController.delete);

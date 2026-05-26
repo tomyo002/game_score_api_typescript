@@ -1,6 +1,10 @@
 import { RequestHandler } from 'express';
 import { z } from 'zod';
 
+export const schemaId = z.object({
+    id: z.string().regex(/[0-9a-fA-F]{24}/)
+})
+
 export function validateParam<T>(schema: z.Schema<T>): RequestHandler {
     return (req, res, next) => {
     const validation = schema.safeParse(req.params);

@@ -74,4 +74,16 @@ describe("Test /api/message", () => {
         const response = await supertest(app).get(`/api/message/000000000000000000000000`);
         expect(response.statusCode).toBe(404);
     });
+
+    test("DELETE /api/message/{id}", async() => {
+        await messageRepository.clear();
+         const message: Message[] = await messageRepository.insert({ message: "oooh" },{ message: "loremByTeam" },{ message: "trash" });
+
+        const response = await supertest(app).delete(`/api/message/${message[0]._id}`);
+        expect(response.statusCode).toBe(204);
+        
+        const response2 = await supertest(app).get(`/api/message/${message[0]._id}`);
+        expect(response2.statusCode).toBe(404);
+
+    })
 });

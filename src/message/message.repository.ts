@@ -24,6 +24,10 @@ class MessageRepository {
         return await messageCollection.findOne({_id: id});
     }
 
+    public async deleteOne(id: ObjectId): Promise<void> {
+        await messageCollection.deleteOne({_id: id});
+    }
+
 }
 
 export const messageRepository = new MessageRepository();
