@@ -30,7 +30,7 @@ class MessageRepository {
         return resultDelete.deletedCount === 1;
     }
 
-    public createEntity(partialData?: Partial<Message>, persist?: boolean): Message {
+    public async createEntity(partialData?: Partial<Message>, persist?: boolean): Promise<Message> {
         const message = {... partialData};
         if (!message.message) {
             message.message = faker.lorem.word()
@@ -39,13 +39,17 @@ class MessageRepository {
         message._id = new ObjectId();
         
         if (persist) {
-            this.insert(message as Message);
+            await this.insert(message as Message);
         }
 
         return message as Message;
     }
 
     public async populate(count: number) : Promise<void> {
+        await this.clear();
+        for(let i= 0; i< count;i++){
+            await this.createEntity({},true);
+        }
     }
 
 }
