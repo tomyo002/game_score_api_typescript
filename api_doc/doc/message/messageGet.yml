@@ -23,3 +23,9 @@ delete:
   responses:
     204:
       description: Supprime un message
+    404:
+      description: Message non trouvé
+      content:
+        application/json:
+          schema:
+            $ref: ./schemas/message.yml#/MessageError
