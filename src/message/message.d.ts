@@ -1,6 +1,6 @@
-import { ObjectId } from "mongodb";
+import { BaseEntity } from "../base/entity";
         
-export interface Message {
-    _id?: ObjectId;
+export interface Message extends BaseEntity {
+   
     message: string;
 }
