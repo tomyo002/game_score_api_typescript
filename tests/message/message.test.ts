@@ -69,9 +69,9 @@ describe("Test /api/message", () => {
 
     test("error get message by id", async() => {
         await messageRepository.clear();
-        const message: Message[] = await messageRepository.insert({ message: "oooh" },{ message: "loremByTeam" },{ message: "trash" });
+        await messageRepository.insert({ message: "oooh" },{ message: "loremByTeam" },{ message: "trash" });
 
-        const response = await supertest(app).get(`/api/message/lollypop`);
+        const response = await supertest(app).get(`/api/message/000000000000000000000000`);
         expect(response.statusCode).toBe(404);
     });
 });

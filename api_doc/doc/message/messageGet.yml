@@ -9,3 +9,9 @@ get:
         application/json:
           schema:
             $ref: ./schemas/message.yml#/Create
+    404:
+      description: Message non trouvé
+      content:
+        application/json:
+          schema:
+            $ref: ./schemas/message.yml#/MessageError
