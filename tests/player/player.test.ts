@@ -30,5 +30,28 @@ describe("Test /api/player", () => {
         expect(response.body[0]._id).toEqual(listId[0]._id?.toHexString());
     });
 
+    test(" create entity", async()=>{
+        await playerRepository.clear();
+        const message = await playerRepository.createEntity({message:"lolly"});
+        const response = await supertest(app).get(`/api/message/${message._id}`);
+        expect(response.statusCode).toBe(404);
+
+
+        expect(true).toEqual(Object.keys(message).includes("message"));
+        expect(true).toEqual(Object.keys(message).includes("_id"));
+
+        const message2 = await playerRepository.createEntity({message:"pop"}, true);
+        const response2 = await supertest(app).get(`/api/message/${message2._id}`);
+        expect(response2.statusCode).toBe(200);
+
+    });
+
+    test("populate", async()=>{
+        await playerRepository.clear();
+        await playerRepository.populate(9);
+        const response = await supertest(app).get("/api/message");
+        expect(response.body.length).toEqual(9);
+
+    });
     
 });
