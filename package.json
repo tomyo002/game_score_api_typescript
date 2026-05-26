@@ -4,7 +4,8 @@
   "main": "index.js",
   "scripts": {
     "start": "node --env-file=.env dist/index.js",
-    "watch": "npx tsc-watch --onSuccess \"npm run start\""
+    "watch": "npx tsc-watch --onSuccess \"npm run start\"",
+    "fixtures": "node --env-file=.env dist/fixtures.js"
   },
   "keywords": [],
   "author": "",
