@@ -24,8 +24,9 @@ class MessageRepository {
         return await messageCollection.findOne({_id: id});
     }
 
-    public async deleteOne(id: ObjectId): Promise<void> {
-        await messageCollection.deleteOne({_id: id});
+    public async deleteOne(id: ObjectId): Promise<boolean> {
+        const resultDelete = await messageCollection.deleteOne({_id: id});
+        return resultDelete.deletedCount === 1;
     }
 
 }

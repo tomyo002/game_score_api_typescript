@@ -34,9 +34,16 @@ class MessageController {
     }
 
     public async delete(req: Request, res: Response): Promise<void> {
-        await messageRepository.deleteOne(new ObjectId(req.params.id as string));
-
-        res.sendStatus(204);
+        const result = await messageRepository.deleteOne(new ObjectId(req.params.id as string));
+        
+        if (result) {
+            res.sendStatus(204);
+        } else {
+            res.sendStatus(404).json({
+                message: "Message non trouvé.",
+                status: "error",
+            });
+        }
     }
 }
 
