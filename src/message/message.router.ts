@@ -13,10 +13,10 @@ const schemaBody = z.object({
     message: z.string(),
 });
 
-messageRouter.get('/', validateQuery(schemaQuery), messageController.messages.bind(messageController));
+messageRouter.get('/', validateQuery(schemaQuery), messageController.readAll.bind(messageController));
 
-messageRouter.post('/', express.json(), validateBody(schemaBody), messageController.createMessage);
+messageRouter.post('/', express.json(), validateBody(schemaBody), messageController.create.bind(messageController));
 
-messageRouter.get('/:id', validateParam(schemaId), messageController.message);
+messageRouter.get('/:id', validateParam(schemaId), messageController.read.bind(messageController));
 
-messageRouter.delete('/:id', validateParam(schemaId), messageController.delete);
+messageRouter.delete('/:id', validateParam(schemaId), messageController.delete.bind(messageController));

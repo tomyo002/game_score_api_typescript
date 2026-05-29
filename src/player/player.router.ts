@@ -18,10 +18,10 @@ const schemaBody = z.object({
     country: z.string(),
 });
 
-playerRouter.get('/', validateQuery(schemaQuery), playerController.players.bind(playerController));
+playerRouter.get('/', validateQuery(schemaQuery), playerController.readAll.bind(playerController));
 
-playerRouter.post('/', express.json(), validateBody(schemaBody), playerController.createPlayer);
+playerRouter.post('/', express.json(), validateBody(schemaBody), playerController.create.bind(playerController));
 
-playerRouter.get('/:id', validateParam(schemaId), playerController.player);
-playerRouter.delete('/:id', validateParam(schemaId), playerController.delete);
+playerRouter.get('/:id', validateParam(schemaId), playerController.read.bind(playerController));
+playerRouter.delete('/:id', validateParam(schemaId), playerController.delete.bind(playerController));
 
