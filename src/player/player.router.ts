@@ -13,3 +13,5 @@ const schemaQuery = z.object({
 
 playerRouter.get('/', validateQuery(schemaQuery), playerController.players.bind(playerController));
 
+playerRouter.post('/', express.json(), playerController.createPlayer);
+

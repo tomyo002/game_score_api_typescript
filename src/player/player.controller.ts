@@ -30,6 +30,10 @@ class PlayerController{
     public async players(req: Request, res: Response): Promise<void> {
         res.json(await playerRepository.findAll(this.createFilter(req,res)));
     }
+
+    public async createPlayer(req: Request, res: Response): Promise<void> {
+            res.status(201).json(await playerRepository.insert(req.body));
+        }
 }
 
 export const playerController = new PlayerController(); 
