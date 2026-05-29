@@ -36,8 +36,16 @@ class PlayerController{
     }
 
     public async player(req: Request, res: Response): Promise<void> {
-        
-        res.json(await playerRepository.findOne(new ObjectId(req.params.id as string)));
+        const player =await playerRepository.findOne(new ObjectId(req.params.id as string));
+        if(player){
+            res.json(player);
+        }
+        else{
+            res.sendStatus(404).json({
+                 message: "Joueur non trouvé.",
+                status: "error",
+            });
+        }
             
     }
 
