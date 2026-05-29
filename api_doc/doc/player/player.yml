@@ -1,4 +1,23 @@
 get:
+  parameters:
+    - in: query
+      name: lastName
+      schema:
+        type: string
+      required: false
+      description: Filtrage du nom de famille si nécessaire
+    - in: query
+      name: tour
+      schema:
+        type: string
+      required: false
+      description: Filtrage du tour si nécessaire
+    - in: query
+      name: country
+      schema:
+        type: string
+      required: false
+      description: Filtrage du pays si nécessaire
   tags:
     - player
   description: liste des players
@@ -9,3 +28,9 @@ get:
         application/json:
           schema:
             $ref: ./schemas/player.yml#/Players
+    400:
+      description: retourne une erreur si tour n'existe pas
+      content:
+        application/json:
+          schema:
+            $ref: ./schemas/player.yml#/PlayerError
