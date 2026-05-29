@@ -103,7 +103,7 @@ describe("Test /api/player", () => {
             response = await supertest(app).get("/api/player");
             expect(response.statusCode).toBe(200);
             expect(response.body.length).toEqual(1);
-            expect(response.body[0].message).toEqual("loremByTeam");
+            expect(response.body[0].lastName).toEqual("lolly");
         });
 
 });
