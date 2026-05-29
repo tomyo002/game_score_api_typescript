@@ -4,11 +4,15 @@ import { Player } from "./player";
 import { Filter } from "mongodb";
 
 class PlayerController{
-    public async players(req: Request, res: Response): Promise<void> {
+    public createFilter(req: Request, res: Response): Filter<Player> {
         const filter: Filter<Player> = {};
-        if (req.query.lastName) {
-            filter.lastName = {$regex: req.query.lastName as string, $options: 'i'};
-        }
+        Object.entries(req.query).forEach(([key,value])=>{
+            const regex = new RegExp(`${value}`,'i')
+            if(key != 'tour') {
+                filter[`${key}`]= {$regex:regex};
+            }
+           
+        });
         if (req.query.tour) {
             if (req.query.tour.toString().toUpperCase() === 'ATP' || req.query.tour.toString().toUpperCase() === 'WTA') {
                 filter.tour = {$regex: req.query.tour as string, $options: 'i'};
@@ -18,11 +22,13 @@ class PlayerController{
                     status: "error",});
             }
         }
-        if (req.query.country) {
-            filter.country = {$regex: req.query.country as string, $options: 'i'};
-        }
 
-        res.json(await playerRepository.findAll(filter));
+        return filter;
+    }
+
+
+    public async players(req: Request, res: Response): Promise<void> {
+        res.json(await playerRepository.findAll(this.createFilter(req,res)));
     }
 }
 

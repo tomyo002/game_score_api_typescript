@@ -11,5 +11,5 @@ const schemaQuery = z.object({
     country: z.string().optional(),
 });
 
-playerRouter.get('/', validateQuery(schemaQuery), playerController.players);
+playerRouter.get('/', validateQuery(schemaQuery), playerController.players.bind(playerController));
 
