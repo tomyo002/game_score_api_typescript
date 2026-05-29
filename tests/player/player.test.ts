@@ -59,4 +59,37 @@ describe("Test /api/player", () => {
 
     });
     
+    test("get filter api/player", async() => {
+        const players: Player[] = [
+            {
+                firstName: "Toby", 
+                lastName: "Fox",  
+                tour: 'ATP',        
+                country: "Undertale",
+            },
+            {
+                firstName: "Team", 
+                lastName: "Cherry",  
+                tour: 'WTA',        
+                country: "Hollow_knight",
+            }
+        ]
+
+
+        await playerRepository.clear();
+        await playerRepository.insert(...players);
+
+        const response = await supertest(app).get('/api/player?lastName=fox');
+
+        expect(response.statusCode).toBe(200);
+        expect(response.body.length).toEqual(1);
+        expect(response.body[0]._id).toEqual(players[0]._id?.toHexString());
+
+        const response2 = await supertest(app).get('/api/player?tour=wta&country=Hollow_knight');
+
+        expect(response2.statusCode).toBe(200);
+        expect(response2.body.length).toEqual(1);
+        expect(response2.body[0]._id).toEqual(players[1]._id?.toHexString());
+    });
+
 });
