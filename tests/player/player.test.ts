@@ -94,5 +94,16 @@ describe("Test /api/player", () => {
         const response3 = await supertest(app).get('/api/player?tour=vdc');
         expect(response3.statusCode).toBe(400);
     });
+    test("POST /api/player", async () => {
+            await playerRepository.clear();
+    
+            let response = await supertest(app).post("/api/player").send({ lastName: "lolly", firstName:"pop", country:"chupachups",tour:"ATP"});
+            expect(response.statusCode).toBe(201);
+    
+            response = await supertest(app).get("/api/player");
+            expect(response.statusCode).toBe(200);
+            expect(response.body.length).toEqual(1);
+            expect(response.body[0].message).toEqual("loremByTeam");
+        });
 
 });
