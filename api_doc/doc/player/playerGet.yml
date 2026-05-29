@@ -10,7 +10,21 @@ get:
           schema:
             $ref: ./schemas/player.yml#/Create
     404:
-      description: joueur non trouvé
+      description: Joueur non trouvé
+      content:
+        application/json:
+          schema:
+            $ref: ./schemas/player.yml#/PlayerError
+
+delete:
+  tags:
+    - player
+  description: Supprime un joueur
+  responses:
+    204:
+      description: Supprime un joueur
+    404:
+      description: Joueur non trouvé
       content:
         application/json:
           schema:
