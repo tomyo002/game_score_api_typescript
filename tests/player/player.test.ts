@@ -95,27 +95,27 @@ describe("Test /api/player", () => {
         expect(response3.statusCode).toBe(400);
     });
     test("POST /api/player", async () => {
-            await playerRepository.clear();
-    
-            let response = await supertest(app).post("/api/player").send({ lastName: "lolly", firstName:"pop", country:"chupachups",tour:"ATP"});
-            expect(response.statusCode).toBe(201);
-    
-            response = await supertest(app).get("/api/player");
-            expect(response.statusCode).toBe(200);
-            expect(response.body.length).toEqual(1);
-            expect(response.body[0].lastName).toEqual("lolly");
-        });
-    test ("error post player", async()=>{
-            await playerRepository.clear();
-            const response = await supertest(app).post("/api/player").send({ lastName: "lolly", firstName:"pop", country:"chupachups",tour:"Haribo"});
-            expect (response.statusCode).toBe(400);
+        await playerRepository.clear();
 
-            const response2 = await supertest(app).post("/api/player").send({firstName:"pop", country:"chupachups",tour:"ATP"});
-            expect (response2.statusCode).toBe(400);
+        let response = await supertest(app).post("/api/player").send({ lastName: "lolly", firstName:"pop", country:"chupachups",tour:"ATP"});
+        expect(response.statusCode).toBe(201);
+
+        response = await supertest(app).get("/api/player");
+        expect(response.statusCode).toBe(200);
+        expect(response.body.length).toEqual(1);
+        expect(response.body[0].lastName).toEqual("lolly");
+    });
+    test ("error post player", async()=>{
+        await playerRepository.clear();
+        const response = await supertest(app).post("/api/player").send({ lastName: "lolly", firstName:"pop", country:"chupachups",tour:"Haribo"});
+        expect (response.statusCode).toBe(400);
+
+        const response2 = await supertest(app).post("/api/player").send({firstName:"pop", country:"chupachups",tour:"ATP"});
+        expect (response2.statusCode).toBe(400);
     });
     test("GET /api/player/{id}", async() => {
-            await playerRepository.clear();
-            const players: Player[] = [
+        await playerRepository.clear();
+        const players: Player[] = [
             {
                 firstName: "Toby", 
                 lastName: "Fox",  
@@ -128,14 +128,35 @@ describe("Test /api/player", () => {
                 tour: 'WTA',        
                 country: "Hollow_knight",
             }
-        ]
-            await playerRepository.insert(...players);
-    
-            const response = await supertest(app).get(`/api/player/${players[0]._id}`);
-            expect(response.statusCode).toBe(200);
-            expect(response.body._id).toEqual(players[0]._id?.toString());
-            expect(response.body.lastName).toEqual(players[0].lastName);
-        });
+        ];
+        await playerRepository.insert(...players);
+
+        const response = await supertest(app).get(`/api/player/${players[0]._id}`);
+        expect(response.statusCode).toBe(200);
+        expect(response.body._id).toEqual(players[0]._id?.toString());
+        expect(response.body.lastName).toEqual(players[0].lastName);
+    });
+    test("error get message by id", async() => {
+        await playerRepository.clear();
+        const players: Player[] = [
+            {
+                firstName: "Toby", 
+                lastName: "Fox",  
+                tour: 'ATP',        
+                country: "Undertale",
+            },
+            {
+                firstName: "Team", 
+                lastName: "Cherry",  
+                tour: 'WTA',        
+                country: "Hollow_knight",
+            }
+        ];
+        await playerRepository.insert(...players);
+
+        const response = await supertest(app).get(`/api/player/000000000000000000000000`);
+        expect(response.statusCode).toBe(404);
+    });
         
 
 });
