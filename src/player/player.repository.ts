@@ -1,4 +1,4 @@
-import { Filter, ObjectId } from "mongodb";
+import { Filter, ObjectId, WithId } from "mongodb";
 import { mongodb } from "../services/mongodb";
 import { Player } from "./player";
 import { faker } from '@faker-js/faker';
@@ -49,6 +49,10 @@ class PlayerRepository{
         for(let i= 0; i< count;i++){
             await this.createEntity({},true);
         }
+    }
+
+     public async findOne(id: ObjectId): Promise<WithId<Player> | null> {
+        return await playerCollection.findOne({_id: id});
     }
 
 }

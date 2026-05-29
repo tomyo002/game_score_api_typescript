@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 import { playerRepository } from "./player.repository";
 import { Player } from "./player";
-import { Filter } from "mongodb";
+import { Filter, ObjectId } from "mongodb";
 
 class PlayerController{
     public createFilter(req: Request, res: Response): Filter<Player> {
@@ -32,8 +32,15 @@ class PlayerController{
     }
 
     public async createPlayer(req: Request, res: Response): Promise<void> {
-            res.status(201).json(await playerRepository.insert(req.body));
-        }
+        res.status(201).json(await playerRepository.insert(req.body));
+    }
+
+    public async player(req: Request, res: Response): Promise<void> {
+        
+        res.json(await playerRepository.findOne(new ObjectId(req.params.id as string)));
+            
+    }
+
 }
 
 export const playerController = new PlayerController(); 

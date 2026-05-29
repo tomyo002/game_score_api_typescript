@@ -1,7 +1,7 @@
 import express from 'express';
 import { playerController } from './player.controller';
 import z from 'zod';
-import { validateBody, validateQuery } from '../utils/validator';
+import { schemaId, validateBody, validateParam, validateQuery } from '../utils/validator';
 
 export const playerRouter = express.Router();
 
@@ -21,4 +21,7 @@ const schemaBody = z.object({
 playerRouter.get('/', validateQuery(schemaQuery), playerController.players.bind(playerController));
 
 playerRouter.post('/', express.json(), validateBody(schemaBody), playerController.createPlayer);
+
+playerRouter.get('/:id', validateParam(schemaId), playerController.player);
+
 
