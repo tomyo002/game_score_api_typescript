@@ -105,5 +105,14 @@ describe("Test /api/player", () => {
             expect(response.body.length).toEqual(1);
             expect(response.body[0].lastName).toEqual("lolly");
         });
+        test ("error post player", async()=>{
+                await playerRepository.clear();
+                const response = await supertest(app).post("/api/player").send({ lastName: "lolly", firstName:"pop", country:"chupachups",tour:"Haribo"});
+                expect (response.statusCode).toBe(400);
+
+                const response2 = await supertest(app).post("/api/player").send({firstName:"pop", country:"chupachups",tour:"ATP"});
+                expect (response2.statusCode).toBe(400);
+            });
+        
 
 });
