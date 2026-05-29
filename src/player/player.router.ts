@@ -23,5 +23,5 @@ playerRouter.get('/', validateQuery(schemaQuery), playerController.players.bind(
 playerRouter.post('/', express.json(), validateBody(schemaBody), playerController.createPlayer);
 
 playerRouter.get('/:id', validateParam(schemaId), playerController.player);
-
+playerRouter.delete('/:id', validateParam(schemaId), playerController.delete);
 

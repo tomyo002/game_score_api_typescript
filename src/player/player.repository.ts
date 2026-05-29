@@ -51,9 +51,14 @@ class PlayerRepository{
         }
     }
 
-     public async findOne(id: ObjectId): Promise<WithId<Player> | null> {
+    public async findOne(id: ObjectId): Promise<WithId<Player> | null> {
         return await playerCollection.findOne({_id: id});
     }
+    public async deleteOne(id: ObjectId): Promise<boolean> {
+        const resultDelete = await playerCollection.deleteOne({_id: id});
+        return resultDelete.deletedCount === 1;
+    }
+
 
 }
 

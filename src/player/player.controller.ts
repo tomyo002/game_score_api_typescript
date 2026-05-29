@@ -48,7 +48,10 @@ class PlayerController{
         }
             
     }
-
+    public async delete(req: Request, res: Response): Promise<void> {
+        await playerRepository.deleteOne(new ObjectId(req.params.id as string));
+        res.sendStatus(204);
+    }
 }
 
 export const playerController = new PlayerController(); 
