@@ -1,7 +1,7 @@
 import express from 'express';
 import { playerController } from './player.controller';
 import z from 'zod';
-import { validateQuery } from '../utils/validator';
+import { validateBody, validateQuery } from '../utils/validator';
 
 export const playerRouter = express.Router();
 
@@ -11,7 +11,14 @@ const schemaQuery = z.object({
     country: z.string().optional(),
 });
 
+const schemaBody = z.object({
+    firstName: z.string(),
+    lastName: z.string(),
+    tour: z.string().regex(/^wta|atp$/i),
+    country: z.string(),
+});
+
 playerRouter.get('/', validateQuery(schemaQuery), playerController.players.bind(playerController));
 
-playerRouter.post('/', express.json(), playerController.createPlayer);
+playerRouter.post('/', express.json(), validateBody(schemaBody), playerController.createPlayer);
 
