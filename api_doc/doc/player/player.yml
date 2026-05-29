@@ -34,3 +34,28 @@ get:
         application/json:
           schema:
             $ref: ./schemas/player.yml#/PlayerError
+
+post:
+  requestBody:
+    required: true
+    description: joueur à ajouter
+    content:
+      application/json:
+        schema:
+          $ref: ./schemas/player.yml#/RequestBody
+  tags:
+    - player
+  description: Créer un joueur
+  responses:
+    201:
+      description: Retourne le nouveau joueur
+      content:
+        application/json:
+          schema:
+            $ref: ./schemas/player.yml#/Create
+    400:
+      description: retourne une erreur et son status
+      content:
+        application/json:
+          schema:
+            $ref: ./schemas/player.yml#/PlayerError

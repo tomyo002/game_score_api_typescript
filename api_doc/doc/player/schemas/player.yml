@@ -6,7 +6,7 @@ Players:
         "required": [
           "_id",
           "firstName",
-          "lastname",
+          "lastName",
           "tour",
           "country",
         ],
@@ -14,10 +14,10 @@ Players:
           "_id": {
             "type": "string"
           },
-          "firstname": {
+          "firstName": {
             "type": "string"
           },
-          "lastname": {
+          "lastName": {
             "type": "string"
           },
           "tour": {
@@ -39,3 +39,41 @@ PlayerError:
   required:
     - message
     - status
+
+
+RequestBody:
+  type: object
+  properties:
+    lastName:
+      type: string
+    firstName:
+      type: string
+    country:
+      type: string
+    tour:
+      type: string
+  required:
+    - lastName
+    - firstName
+    - country
+    - tour
+
+Create:
+  type: object
+  properties:
+    _id:
+      type: string
+    lastName:
+      type: string
+    firstName:
+      type: string
+    country:
+      type: string
+    tour:
+      type: string
+  required:
+    - _id
+    - lastName
+    - firstName
+    - country
+    - tour
