@@ -1,23 +1,14 @@
-import { Filter, ObjectId, WithId } from "mongodb";
-import { mongodb } from "../services/mongodb";
+import { ObjectId } from "mongodb";
 import { Player } from "./player";
 import { faker } from '@faker-js/faker';
+import { Repository } from "../base/repository";
 
-const playerCollection = mongodb.collection<Player>('player');
 
-class PlayerRepository{
 
-    public async findAll(filter: Filter<Player>): Promise<Player[]> {
-            return await playerCollection.find({...filter}).toArray();
-        }
-    
-        public async clear(): Promise<void> {
-            await playerCollection.deleteMany({});
-        }
-    
-        public async insert(...players: Player[]): Promise<Player[]> {
-            await playerCollection.insertMany(players);
-            return players;
+class PlayerRepository extends Repository<Player>{
+
+    public constructor() {
+        super('player');
     }
 
     public async createEntity(partialData?: Partial<Player>, persist?: boolean): Promise<Player> {
@@ -43,22 +34,6 @@ class PlayerRepository{
 
         return player as Player;
     }
-
-    public async populate(count: number) : Promise<void> {
-        await this.clear();
-        for(let i= 0; i< count;i++){
-            await this.createEntity({},true);
-        }
-    }
-
-    public async findOne(id: ObjectId): Promise<WithId<Player> | null> {
-        return await playerCollection.findOne({_id: id});
-    }
-    public async deleteOne(id: ObjectId): Promise<boolean> {
-        const resultDelete = await playerCollection.deleteOne({_id: id});
-        return resultDelete.deletedCount === 1;
-    }
-
 
 }
 
