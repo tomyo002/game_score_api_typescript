@@ -1,0 +1,17 @@
+get:
+  tags:
+    - player
+  description: Retourne un joueur
+  responses:
+    200:
+      description: Retourne un joueur
+      content:
+        application/json:
+          schema:
+            $ref: ./schemas/player.yml#/Create
+    404:
+      description: joueur non trouvé
+      content:
+        application/json:
+          schema:
+            $ref: ./schemas/player.yml#/PlayerError

@@ -47,3 +47,13 @@ paths:
     $ref: ./message/messageGet.yml
   /api/player:
     $ref: ./player/player.yml
+  /api/player/{id}:
+    parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+        description: L'id d'un joueur
+    $ref: ./player/playerGet.yml
+
