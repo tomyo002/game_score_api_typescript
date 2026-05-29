@@ -157,6 +157,30 @@ describe("Test /api/player", () => {
         const response = await supertest(app).get(`/api/player/000000000000000000000000`);
         expect(response.statusCode).toBe(404);
     });
-        
+    test("DELETE /api/player/{id}", async() => {
+        await playerRepository.clear();
+        const players: Player[] = [
+            {
+                firstName: "Toby", 
+                lastName: "Fox",  
+                tour: 'ATP',        
+                country: "Undertale",
+            },
+            {
+                firstName: "Team", 
+                lastName: "Cherry",  
+                tour: 'WTA',        
+                country: "Hollow_knight",
+            }
+        ];
+        await playerRepository.insert(...players);
+
+        const response = await supertest(app).delete(`/api/player/${players[0]._id}`);
+        expect(response.statusCode).toBe(204);
+
+        const response2 = await supertest(app).get(`/api/player/${players[0]._id}`);
+        expect(response2.statusCode).toBe(404);
+
+    });    
 
 });
