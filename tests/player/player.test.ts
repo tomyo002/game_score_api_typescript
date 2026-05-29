@@ -90,6 +90,9 @@ describe("Test /api/player", () => {
         expect(response2.statusCode).toBe(200);
         expect(response2.body.length).toEqual(1);
         expect(response2.body[0]._id).toEqual(players[1]._id?.toHexString());
+
+        const response3 = await supertest(app).get('/api/player?tour=vdc');
+        expect(response3.statusCode).toBe(400);
     });
 
 });

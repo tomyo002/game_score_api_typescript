@@ -1,4 +1,4 @@
-import { ObjectId } from "mongodb";
+import { Filter, ObjectId } from "mongodb";
 import { mongodb } from "../services/mongodb";
 import { Player } from "./player";
 import { faker } from '@faker-js/faker';
@@ -7,8 +7,8 @@ const playerCollection = mongodb.collection<Player>('player');
 
 class PlayerRepository{
 
-    public async findAll(): Promise<Player[]> {
-            return await playerCollection.find({}).toArray();
+    public async findAll(filter: Filter<Player>): Promise<Player[]> {
+            return await playerCollection.find({...filter}).toArray();
         }
     
         public async clear(): Promise<void> {
